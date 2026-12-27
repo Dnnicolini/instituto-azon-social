@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\MediaAsset;
+use Illuminate\Console\Command;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -43,6 +44,11 @@ it('serves R2 media through the configured public URL', function (): void {
 
     expect($asset->url)->toBe('https://media.example.test/posts/public-image.webp');
 });
+
+it('rejects non-string migration disk options', function (string $option): void {
+    $this->artisan('media:migrate-storage', [$option => ['public']])
+        ->assertExitCode(Command::INVALID);
+})->with(['--from', '--to']);
 
 it('migrates local media to R2 idempotently while preserving the source copy', function (): void {
     Storage::fake('public');

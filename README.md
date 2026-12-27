@@ -7,9 +7,9 @@ Site institucional e CMS do Instituto Azon Social em Laravel, React e Inertia, c
 - Laravel 13 e PHP 8.4.1+
 - React 19 e TypeScript
 - Inertia 3 com SSR
-- Tailwind CSS 4 e Vite+ 0.3
+- Tailwind CSS 4 e Vite+ 1.5.1
 - Pest 5, Pint, Larastan/PHPStan e Playwright
-- Node.js 22.13+
+- Node.js 22.18+ na série 22, 24.11+ na série 24 ou 26+
 
 ## Instalação local
 

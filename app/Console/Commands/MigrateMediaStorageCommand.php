@@ -19,8 +19,10 @@ class MigrateMediaStorageCommand extends Command
 
     public function handle(): int
     {
-        $sourceDisk = trim((string) $this->option('from'));
-        $targetDisk = trim((string) $this->option('to'));
+        $from = $this->option('from');
+        $to = $this->option('to');
+        $sourceDisk = is_string($from) ? trim($from) : '';
+        $targetDisk = is_string($to) ? trim($to) : '';
         $deleteSource = (bool) $this->option('delete-source');
 
         if ($sourceDisk === '' || $targetDisk === '' || $sourceDisk === $targetDisk) {
